@@ -5,6 +5,15 @@ AMGMODDIR=$(AMGDIR)/modules
 AMGLIBDIR=$(AMGDIR)/lib
 AMG_LIBS=-L$(AMGLIBDIR) -lpsb_linsolve -lamg_prec -lpsb_prec -lpsb_ext
 FINCLUDES=$(FMFLAG). $(FMFLAG)$(AMGMODDIR) $(FMFLAG)$(AMGINCDIR) $(PSBLAS_INCLUDES) $(FIFLAG).
+# This code will include the appropriate defines and libraries
+# if you have compiled the main PSBLAS library with CUDA support
+include $(PSBLASDIR)/include/Make.inc.psblas
+PSBLIBDIR=$(PSBLASDIR)/lib/
+FINCLUDES=$(FMFLAG). $(FMFLAG)$(AMGMODDIR) $(FMFLAG)$(AMGINCDIR) $(PSBLAS_INCLUDES) $(FIFLAG). 
+AMG_LIB=-L$(AMGLIBDIR) -lamg_prec 
+PSBLAS_LIB= -L$(LIBDIR) -L$(PSBLIBDIR) $(LPSB_CUDA) -lpsb_util -lpsb_linsolve -lpsb_prec -lpsb_base -lpsb_ext -lpsb_util -lpsb_base
+LDLIBS+=$(PSBLDLIBS) $(PSBGPULDLIBS)
+FDEFINES=$(AMGFDEFINES) $(FCUDEFINES)
 
 LINKOPT=
 EXEDIR=./runs
